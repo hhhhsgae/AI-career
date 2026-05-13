@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мамандық туралы толық ақпарат | AI Career Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #101010;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        header {
+            padding: 24px 0 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: #000;
+        }
+
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            background: #a9203e;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 24px;
+            box-shadow: 0 8px 18px -8px rgba(169,32,62,0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            font-size: 0.95rem;
+            color: #3a3a3a;
+            display: block;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+            font-size: 1rem;
+            padding-bottom: 6px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.15s;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #a9203e;
+            color: #a9203e;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #a9203e;
+            font-weight: 600;
+            margin: 30px 0 20px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+            width: fit-content;
+        }
+
+        .back-link:hover {
+            border-bottom-color: #a9203e;
+        }
+
+        .profession-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 20px 0 25px;
+            line-height: 1.2;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .info-card {
+            background: #fcfcfc;
+            border-radius: 32px;
+            padding: 32px;
+            transition: background 0.2s;
+        }
+
+        .info-card:hover {
+            background: #f7f7fa;
+        }
+
+        .info-card h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #a9203e;
+            border-left: 6px solid #a9203e;
+            padding-left: 20px;
+        }
+
+        .info-card p {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            color: #2e2e2e;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-card li {
+            margin-bottom: 14px;
+            padding-left: 28px;
+            position: relative;
+            font-size: 1.1rem;
+        }
+
+        .info-card li::before {
+            content: "•";
+            color: #a9203e;
+            font-weight: bold;
+            font-size: 1.8rem;
+            position: absolute;
+            left: 0;
+            top: -8px;
+        }
+
+        .salary-big {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #a9203e;
+            margin: 20px 0;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .tag {
+            background: #f0f0f0;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+        }
+
+        footer {
+            border-top: 1px solid #eee;
+            padding: 48px 0 36px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            color: #5a5a5a;
+        }
+
+        .footer-links a {
+            color: #000;
+            text-decoration: none;
+            margin-left: 36px;
+            font-size: 0.95rem;
+        }
+        
+        .footer-links a:hover {
+            color: #a9203e;
+        }
+
+        @media (max-width: 700px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .profession-title {
+                font-size: 2.5rem;
+            }
+            .footer-links a {
+                margin-left: 0;
+                margin-right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo-area">
+                <div class="logo-icon"><i class="fas fa-microchip"></i></div>
+                <div class="logo-text">
+                    <h1>AI Career Agent</h1>
+                    <span>мамандық таңдау</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Басты</a>
+                <a href="professions.html">Мамандықтар</a>
+                <a href="test.html">Тест</a>
+                <a href="contact.html">Байланыс</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <a href="professions.html" class="back-link"><i class="fas fa-arrow-left"></i> Барлық мамандықтар</a>
+
+        <h1 class="profession-title" id="professionName">Data Scientist</h1>
+
+        <div class="tag-container" id="tagsContainer">
+            <span class="tag">Python</span>
+            <span class="tag">Machine Learning</span>
+            <span class="tag">SQL</span>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h2><i class="fas fa-graduation-cap"></i> Грант балы</h2>
+                <p id="grantScore">115–125 (математика, физика)</p>
+            </div>
+
+            <div class="info-card">
+                <h2><i class="fas fa-university"></i> Қазақстандағы университеттер</h2>
+                <ul id="kzUnis">
+                    <li>Назарбаев Университеті</li>
+                    <li>КБТУ</li>
+                    <li>SDU</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h2><i class="fas fa-book"></i> Тапсыратын пәндер</h2>
+                <ul id="subjects">
+                    <li>Математика</li>
+                    <li>Физика</li>
+                    <li>Ағылшын тілі</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h2><i class="fas fa-globe"></i> Шетелдегі университеттер</h2>
+                <ul id="foreignUnis">
+                    <li>MIT (АҚШ)</li>
+                    <li>Stanford (АҚШ)</li>
+                    <li>Carnegie Mellon (АҚШ)</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h2><i class="fas fa-tenge-sign"></i> Жалақы диапазоны</h2>
+                <div class="salary-big" id="salaryRange">550 000 – 1 600 000 ₸</div>
+            </div>
+
+            <div class="info-card">
+                <h2><i class="fas fa-chart-line"></i> Мансап және болашақ</h2>
+                <p id="careerInfo">Үлкен деректер мен жасанды интеллект дамыған сайын сұраныс артады. Халықаралық компанияларда жұмыс істеу мүмкіндігі жоғары.</p>
+            </div>
+        </div>
+
+        <div class="info-card" style="margin-bottom: 40px;">
+            <h2><i class="fas fa-info-circle"></i> Мамандық сипаттамасы</h2>
+            <p id="professionDesc" style="font-size: 1.2rem;">Data Scientist үлкен көлемдегі деректерді талдап, бизнес үшін құнды шешімдер әзірлейді. Machine Learning модельдерін құрады, болжамды аналитика жасайды.</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>© 2025 AI Career Agent · жаңартылып отырады</div>
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-lock"></i> Құпиялық</a>
+                <a href="#"><i class="fas fa-question-circle"></i> Көмек</a>
+                <a href="#"><i class="fas fa-microchip"></i> AI Career</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="ai-assistant.js"></script>
+    <script>
+        let currentLang = localStorage.getItem('aiCareerLang') || 'kk';
+        if (window.currentLang !== currentLang) window.currentLang = currentLang;
+
+        function updateLangButton() {
+            const btn = document.getElementById('globalLangBtn');
+            if (btn) btn.textContent = currentLang === 'kk' ? 'RU' : 'ҚЗ';
+        }
+
+        function toggleLang() {
+            currentLang = currentLang === 'kk' ? 'ru' : 'kk';
+            localStorage.setItem('aiCareerLang', currentLang);
+            window.currentLang = currentLang;
+            updateLangButton();
+            window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: currentLang } }));
+            location.reload();
+        }
+
+        updateLangButton();
+        if (document.getElementById('globalLangBtn')) {
+            document.getElementById('globalLangBtn').onclick = toggleLang;
+        }
+        window.toggleLang = toggleLang;
+    </script>
+    <script>
+        (function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            let profession = urlParams.get('prof') || 'Data Scientist';
+
+            const professionData = {
+                'Data Scientist': {
+                    name: 'Data Scientist',
+                    tags: ['Python', 'Machine Learning', 'SQL', 'Статистика'],
+                    grant: '115–125 (математика, физика, ағылшын)',
+                    kzUnis: ['Назарбаев Университеті', 'КБТУ', 'SDU', 'AITU', 'Satbayev University'],
+                    subjects: ['Математика (профиль)', 'Физика', 'Ағылшын тілі'],
+                    foreignUnis: ['MIT (АҚШ)', 'Stanford (АҚШ)', 'Carnegie Mellon (АҚШ)', 'ETH Zurich (Швейцария)', 'University of Toronto (Канада)'],
+                    salary: '550 000 – 1 600 000 ₸',
+                    career: 'Үлкен деректер мен жасанды интеллект дамыған сайын сұраныс артады. Халықаралық компанияларда жұмыс істеу мүмкіндігі жоғары.',
+                    desc: 'Data Scientist үлкен көлемдегі деректерді талдап, бизнес үшін құнды шешімдер әзірлейді. Machine Learning модельдерін құрады, болжамды аналитика жасайды.'
+                },
+                'AI инженері': {
+                    name: 'AI инженері',
+                    tags: ['TensorFlow', 'PyTorch', 'NLP', 'Компьютерлік көру'],
+                    grant: '120–130 (математика, физика)',
+                    kzUnis: ['Назарбаев Университеті', 'КБТУ', 'AITU', 'SDU'],
+                    subjects: ['Математика', 'Физика', 'Информатика'],
+                    foreignUnis: ['Stanford (АҚШ)', 'MIT (АҚШ)', 'Oxford (Ұлыбритания)', 'University of Toronto (Канада)', 'Carnegie Mellon (АҚШ)'],
+                    salary: '650 000 – 1 900 000 ₸',
+                    career: 'Жасанды интеллект саласының негізгі маманы. Дүние жүзінде ең жоғары сұранысқа ие мамандықтардың бірі.',
+                    desc: 'Нейрожелілер мен Machine Learning модельдерін әзірлейді. Чат-боттар, компьютерлік көру жүйелерін құрады.'
+                }
+            };
+
+            // Басқа мамандықтар үшін defaultData
+            const defaultData = {
+                name: profession,
+                tags: ['Мамандық', 'Деректер', 'Жаңартылуда'],
+                grant: '110–120 (жалпы конкурс)',
+                kzUnis: ['Назарбаев Университеті', 'КБТУ', 'ҚазҰУ', 'ЕНУ', 'SDU'],
+                subjects: ['Математика', 'Физика', 'Ағылшын тілі'],
+                foreignUnis: ['MIT (АҚШ)', 'Stanford (АҚШ)', 'University of Oxford (Ұлыбритания)', 'ETH Zurich (Швейцария)', 'University of Toronto (Канада)'],
+                salary: '350 000 – 1 200 000 ₸',
+                career: 'Сұранысқа ие мамандық. Қазақстанда және шетелде жұмыс істеу мүмкіндігі.',
+                desc: 'Бұл мамандық туралы толық ақпарат жинақталуда.'
+            };
+
+            const data = professionData[profession] || defaultData;
+
+            document.getElementById('professionName').textContent = data.name;
+
+            const tagsContainer = document.getElementById('tagsContainer');
+            tagsContainer.innerHTML = '';
+            data.tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'tag';
+                span.textContent = tag;
+                tagsContainer.appendChild(span);
+            });
+
+            document.getElementById('grantScore').textContent = data.grant;
+
+            const kzList = document.getElementById('kzUnis');
+            kzList.innerHTML = '';
+            data.kzUnis.forEach(uni => {
+                const li = document.createElement('li');
+                li.textContent = uni;
+                kzList.appendChild(li);
+            });
+
+            const subjectsList = document.getElementById('subjects');
+            subjectsList.innerHTML = '';
+            data.subjects.forEach(subj => {
+                const li = document.createElement('li');
+                li.textContent = subj;
+                subjectsList.appendChild(li);
+            });
+
+            const foreignList = document.getElementById('foreignUnis');
+            foreignList.innerHTML = '';
+            data.foreignUnis.forEach(uni => {
+                const li = document.createElement('li');
+                li.textContent = uni;
+                foreignList.appendChild(li);
+            });
+
+            document.getElementById('salaryRange').textContent = data.salary;
+            document.getElementById('careerInfo').textContent = data.career;
+            document.getElementById('professionDesc').textContent = data.desc;
+
+            document.title = data.name + ' – толық ақпарат | AI Career Agent';
+        })();
+    </script>
+    <div style="height: 4px; background: #a9203e; width: 100%; margin-top: auto;"></div>
+</body>
+</html>

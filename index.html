@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            padding: 28px 0 12px 0;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #000;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background-color: #a9203e;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 24px;
+            box-shadow: 0 6px 12px rgba(169, 32, 62, 0.2);
+        }
+
+        .logo-text h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #3a3a3a;
+            display: block;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #000000;
+            font-size: 1.05rem;
+            transition: color 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover {
+            color: #a9203e;
+            border-bottom-color: #a9203e;
+        }
+
+        .nav-links a.active {
+            color: #a9203e;
+            border-bottom-color: #a9203e;
+        }
+
+        .lang-btn {
+            background: #a9203e;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 7px 18px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: background 0.2s;
+            letter-spacing: 0.04em;
+        }
+        .lang-btn:hover {
+            background: #8f1b34;
+        }
+
+        .hero {
+            padding: 60px 0 40px 0;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1 1 350px;
+        }
+
+        .hero-text h2 {
+            font-size: 2.7rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #222;
+            max-width: 550px;
+            margin-bottom: 32px;
+        }
+
+        .hero-highlight {
+            color: #a9203e;
+            font-weight: 600;
+            background: rgba(169, 32, 62, 0.05);
+            padding: 2px 8px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background-color: #a9203e;
+            color: white;
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            border: 2px solid #a9203e;
+            transition: 0.2s;
+            display: inline-block;
+            box-shadow: 0 8px 18px rgba(169, 32, 62, 0.15);
+        }
+
+        .btn-primary:hover {
+            background-color: #8f1b34;
+            border-color: #8f1b34;
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #000000;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            text-decoration: none;
+            border: 2px solid #cccccc;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: #a9203e;
+            color: #a9203e;
+        }
+
+        .hero-image {
+            flex: 1 1 300px;
+            background: #f9f9f9;
+            border-radius: 42px;
+            padding: 28px 20px;
+            text-align: center;
+            border: 1px solid #eaeaea;
+        }
+
+        .hero-icon {
+            font-size: 80px;
+            color: #a9203e;
+            margin-bottom: 16px;
+        }
+
+        .audience-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin: 48px 0 20px;
+        }
+
+        .audience-item {
+            background: #f8f8f8;
+            border-radius: 40px;
+            padding: 24px 36px;
+            flex: 1 1 180px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border: 1px solid #eaeaea;
+            transition: 0.1s;
+            color: #000;
+            text-decoration: none;
+            display: block;
+        }
+
+        .audience-item:hover {
+            border-color: #a9203e;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #a9203e;
+            margin-top: 8px;
+            border-radius: 10px;
+        }
+
+        .section-sub {
+            font-size: 1.2rem;
+            color: #2c2c2c;
+            margin-bottom: 48px;
+            max-width: 700px;
+        }
+
+        .professions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+
+        .prof-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 32px;
+            padding: 30px 25px;
+            transition: 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            text-decoration: none;
+            color: #000;
+            display: block;
+        }
+
+        .prof-card:hover {
+            border-color: #a9203e;
+            box-shadow: 0 20px 30px -10px rgba(169, 32, 62, 0.1);
+            transform: translateY(-6px);
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(169, 32, 62, 0.08);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 28px;
+            color: #a9203e;
+        }
+
+        .prof-card h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .prof-card p {
+            color: #333;
+            margin-bottom: 24px;
+            font-size: 1rem;
+        }
+
+        .quiz-zone {
+            background: #fcfcfc;
+            border-radius: 48px;
+            padding: 48px 40px;
+            border: 1px solid #ececec;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .quiz-info {
+            flex: 2 1 300px;
+        }
+
+        .quiz-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .quiz-steps {
+            list-style: none;
+            margin: 32px 0;
+        }
+
+        .quiz-steps li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+            font-size: 1.1rem;
+        }
+
+        .step-number {
+            background: #a9203e;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .quiz-preview {
+            flex: 1 1 250px;
+            background: white;
+            border-radius: 32px;
+            padding: 32px 24px;
+            text-align: center;
+            border: 1px dashed #a9203e;
+        }
+
+        .preview-icon {
+            font-size: 48px;
+            color: #a9203e;
+            margin-bottom: 12px;
+        }
+
+        .mini-btn {
+            background: transparent;
+            border: 2px solid #a9203e;
+            border-radius: 40px;
+            padding: 12px 28px;
+            font-weight: 600;
+            color: #a9203e;
+            display: inline-block;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .mini-btn:hover {
+            background: #a9203e;
+            color: white;
+        }
+
+        footer {
+            border-top: 1px solid #e0e0e0;
+            padding: 48px 0 40px;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 32px;
+        }
+
+        .footer-copyright {
+            color: #4b4b4b;
+        }
+
+        .footer-links a {
+            color: #000;
+            text-decoration: none;
+            margin-left: 32px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #a9203e;
+        }
+
+        @media (max-width: 700px) {
+            .header-content {
+                flex-direction: column;
+                align-items: start;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            .hero-text h2 {
+                font-size: 2.2rem;
+            }
+            .footer-links a {
+                margin-left: 0;
+                margin-right: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo-area">
+                <div class="logo-icon"><i class="fas fa-microchip"></i></div>
+                <div class="logo-text">
+                    <h1>AI Career Agent</h1>
+                    <span>мамандық таңдау навигаторы</span>
+                </div>
+            </a>
+            <div class="header-right">
+                <nav class="nav-links">
+                    <a href="index.html" class="active">Басты бет</a>
+                    <a href="professions.html">Мамандықтар</a>
+                    <a href="test.html">Тестілеу</a>
+                    <a href="contact.html">Байланыс</a>
+                </nav>
+                
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <h2>Болашақ мамандығыңды <span style="color: #a9203e;"><i class="fas fa-brain"></i> AI</span> көмегімен тап</h2>
+                    <p>Мектеп оқушысысың ба, түлек пе, әлде талапкер ме? <span class="hero-highlight"><i class="fas fa-robot"></i> AI Career Agent</span> сенің қызығушылықтарың мен дағдыларыңа сай ең қолайлы мамандықтарды ұсынады.</p>
+                    <div class="cta-buttons">
+                        <a href="test.html" class="btn-primary"><i class="fas fa-puzzle-piece"></i> Тестілеуді бастау</a>
+                        <a href="professions.html" class="btn-outline"><i class="fas fa-list"></i> Мамандықтар каталогы</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-icon">
+                        <i class="fas fa-user-graduate"></i>
+                        <i class="fas fa-plus-circle"></i>
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <p style="margin-top: 16px; color:#a9203e; font-weight: 500;"><i class="fas fa-star"></i> 5000+ мамандық деректері</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="audience-cards">
+                <a href="test.html?type=school" class="audience-item"><i class="fas fa-school"></i> Мектеп оқушылары</a>
+                <a href="test.html?type=graduate" class="audience-item"><i class="fas fa-graduation-cap"></i> Түлектер</a>
+                <a href="test.html?type=applicant" class="audience-item"><i class="fas fa-file-alt"></i> Талапкерлер</a>
+                <a href="test.html?type=student" class="audience-item"><i class="fas fa-users"></i> Болашақ студенттер</a>
+            </div>
+        </div>
+
+        <section style="padding-top: 20px;">
+            <div class="container">
+                <h2 class="section-title">Қызықты мамандықтар</h2>
+                <div class="section-sub">Жасанды интеллект заманында сұранысқа ие әрі болашағы зор салалар.</div>
+                <div class="professions-grid">
+                    <a href="professions.html#data-scientist" class="prof-card">
+                        <div class="card-icon"><i class="fas fa-dna"></i></div>
+                        <h3>Data Scientist</h3>
+                        <p>Үлкен деректерді талдап, бизнеске болжам жасау. Математика, статистика, Python.</p>
+                        <span style="color: #a9203e;">толығырақ →</span>
+                    </a>
+                    <a href="professions.html#ai-engineer" class="prof-card">
+                        <div class="card-icon"><i class="fas fa-robot"></i></div>
+                        <h3>AI инженері</h3>
+                        <p>Нейрожелілер мен Machine Learning модельдерін әзірлеу. Жасанды интеллект құру.</p>
+                        <span style="color: #a9203e;">толығырақ →</span>
+                    </a>
+                    <a href="professions.html#eco-technologist" class="prof-card">
+                        <div class="card-icon"><i class="fas fa-leaf"></i></div>
+                        <h3>Эко-технолог</h3>
+                        <p>Қоршаған ортаны қорғауға арналған цифрлық шешімдер, тұрақты даму.</p>
+                        <span style="color: #a9203e;">толығырақ →</span>
+                    </a>
+                    <a href="professions.html#fintech-analyst" class="prof-card">
+                        <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>FinTech аналитигі</h3>
+                        <p>Қаржы технологиялары, блокчейн, цифрлық банкинг, инвестициялық модельдеу.</p>
+                        <span style="color: #a9203e;">толығырақ →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding-top: 16px;">
+            <div class="container">
+                <div class="quiz-zone">
+                    <div class="quiz-info">
+                        <h3>Жылдам тест: <span style="color: #a9203e;">қай салаға бейімсің?</span></h3>
+                        <p>5 сұраққа жауап беріп, өзіңе ыңғайлы бағытты анықта.</p>
+                        <ul class="quiz-steps">
+                            <li><span class="step-number">1</span>Қызығушылықтарыңды таңда</li>
+                            <li><span class="step-number">2</span>Дағдыларыңды белгіле</li>
+                            <li><span class="step-number">3</span>Нәтижені AI талдайды</li>
+                        </ul>
+                    </div>
+                    <div class="quiz-preview">
+                        <div class="preview-icon"><i class="fas fa-brain"></i></div>
+                        <p style="font-weight: 700;">Сенің AI профайлың</p>
+                        <a href="test.html" class="mini-btn"><i class="fas fa-arrow-right"></i> тестілеу →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-copyright">
+                © 2025 AI Career Agent<br>Барлық құқықтар қорғалған.
+            </div>
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-lock"></i> Құпиялық</a>
+                <a href="#"><i class="fas fa-question-circle"></i> Көмек</a>
+                <a href="#"><i class="fas fa-microchip"></i> AI Career</a>
+            </div>
+        </div>
+    </footer>
+    <div style="height: 4px; background-color: #a9203e; width: 100%;"></div>
+
+    <script src="config.js"></script>
+    <script src="ai-assistant.js"></script>
+    <script>
+        let currentLang = localStorage.getItem('aiCareerLang') || 'kk';
+        if (window.currentLang !== currentLang) window.currentLang = currentLang;
+
+        function updateLangButton() {
+            const btn = document.getElementById('globalLangBtn');
+            if (btn) btn.textContent = currentLang === 'kk' ? 'RU' : 'ҚЗ';
+        }
+
+        function toggleLang() {
+            currentLang = currentLang === 'kk' ? 'ru' : 'kk';
+            localStorage.setItem('aiCareerLang', currentLang);
+            window.currentLang = currentLang;
+            updateLangButton();
+            window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: currentLang } }));
+            location.reload();
+        }
+
+        updateLangButton();
+        window.toggleLang = toggleLang;
+        const globalLangBtn = document.getElementById('globalLangBtn');
+        if (globalLangBtn) globalLangBtn.onclick = toggleLang;
+    </script>
+</body>
+</html>

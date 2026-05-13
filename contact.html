@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            padding: 28px 0 12px 0;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #000;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background-color: #a9203e;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 24px;
+            box-shadow: 0 6px 12px rgba(169, 32, 62, 0.2);
+        }
+
+        .logo-text h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #3a3a3a;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #000000;
+            font-size: 1.05rem;
+            transition: color 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #a9203e;
+            border-bottom-color: #a9203e;
+        }
+
+        .page-header {
+            padding: 60px 0 30px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: #444;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            margin: 60px 0;
+        }
+
+        .contact-info {
+            background: #fcfcfc;
+            border-radius: 48px;
+            padding: 48px;
+            border: 1px solid #ececec;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .info-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(169, 32, 62, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #a9203e;
+        }
+
+        .info-content h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .info-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+            justify-content: center;
+        }
+
+        .social-link {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #000;
+            font-size: 24px;
+            transition: all 0.2s;
+        }
+
+        .social-link:hover {
+            background: #a9203e;
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        .contact-form {
+            background: #fcfcfc;
+            border-radius: 48px;
+            padding: 48px;
+            border: 1px solid #ececec;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #eaeaea;
+            border-radius: 24px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #a9203e;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #a9203e;
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            border: 2px solid #a9203e;
+        }
+
+        .submit-btn:hover {
+            background: #8f1b34;
+            border-color: #8f1b34;
+            transform: scale(1.02);
+        }
+
+        .map-section {
+            margin: 60px 0;
+            background: #fcfcfc;
+            border-radius: 48px;
+            padding: 48px;
+            border: 1px solid #ececec;
+            text-align: center;
+        }
+
+        .map-placeholder {
+            background: #eaeaea;
+            height: 300px;
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.2rem;
+            margin-top: 30px;
+        }
+
+        footer {
+            border-top: 1px solid #e0e0e0;
+            padding: 48px 0 40px;
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 32px;
+        }
+
+        .footer-links a {
+            color: #000;
+            text-decoration: none;
+            margin-left: 32px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #a9203e;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .header-content {
+                flex-direction: column;
+                align-items: start;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            .contact-info, .contact-form {
+                padding: 30px 20px;
+            }
+            .footer-links a {
+                margin-left: 0;
+                margin-right: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo-area">
+                <div class="logo-icon"><i class="fas fa-microchip"></i></div>
+                <div class="logo-text">
+                    <h1>AI Career Agent</h1>
+                    <span>мамандық таңдау навигаторы</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Басты бет</a>
+                <a href="professions.html">Мамандықтар</a>
+                <a href="test.html">Тестілеу</a>
+                <a href="contact.html" class="active">Байланыс</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <h1><i class="fas fa-phone-alt"></i> Бізбен байланысыңыз</h1>
+                <p>Сұрақтарыңыз болса, төмендегі форма арқылы немесе байланыс деректері арқылы хабарласыңыз</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="info-content">
+                            <h3>Мекен-жай</h3>
+                            <p>Астана қ., Мәңгілік Ел даңғылы, 55<br>Бизнес орталық "Qaz Tech", 12 қабат</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-phone"></i></div>
+                        <div class="info-content">
+                            <h3>Телефон</h3>
+                            <p>+7 (7172) 123-456<br>+7 (701) 234-56-78</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="info-content">
+                            <h3>Email</h3>
+                            <p>info@aicareer.kz<br>support@aicareer.kz</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-clock"></i></div>
+                        <div class="info-content">
+                            <h3>Жұмыс уақыты</h3>
+                            <p>Дүйсенбі - Жұма: 9:00 - 18:00<br>Сенбі: 10:00 - 15:00</p>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form onsubmit="event.preventDefault(); alert('Хабарламаңыз жіберілді! Біз жақын арада жауап береміз.'); this.reset();">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Аты-жөніңіз</label>
+                            <input type="text" placeholder="Мысалы: Айдар Беков" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" placeholder="aidar@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-tag"></i> Тақырыбы</label>
+                            <input type="text" placeholder="Хабарлама тақырыбы">
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-comment"></i> Хабарлама</label>
+                            <textarea placeholder="Сіздің сұрағыңыз немесе ұсынысыңыз..."></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Хабарлама жіберу</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="map-section">
+                <h2 class="section-title"><i class="fas fa-map"></i> Бізді картадан табыңыз</h2>
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i> [ Карта орны - Google Maps интеграциясы ]
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-copyright">
+                © 2025 AI Career Agent<br>Барлық құқықтар қорғалған.
+            </div>
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-lock"></i> Құпиялық</a>
+                <a href="#"><i class="fas fa-question-circle"></i> Көмек</a>
+                <a href="#"><i class="fas fa-microchip"></i> AI Career</a>
+            </div>
+        </div>
+    </footer>
+    <div style="height: 4px; background-color: #a9203e; width: 100%;"></div>
+
+    <script src="config.js"></script>
+    <script src="ai-assistant.js"></script>
+    <script>
+        let currentLang = localStorage.getItem('aiCareerLang') || 'kk';
+        if (window.currentLang !== currentLang) window.currentLang = currentLang;
+
+        function updateLangButton() {
+            const btn = document.getElementById('globalLangBtn');
+            if (btn) btn.textContent = currentLang === 'kk' ? 'RU' : 'ҚЗ';
+        }
+
+        function toggleLang() {
+            currentLang = currentLang === 'kk' ? 'ru' : 'kk';
+            localStorage.setItem('aiCareerLang', currentLang);
+            window.currentLang = currentLang;
+            updateLangButton();
+            window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: currentLang } }));
+            location.reload();
+        }
+
+        updateLangButton();
+        window.toggleLang = toggleLang;
+    </script>
+</body>
+</html>

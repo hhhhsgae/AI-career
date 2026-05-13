@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Agent — Тестілеу</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --red: #a9203e;
+            --red-dark: #8f1b34;
+            --red-light: rgba(169,32,62,0.08);
+            --border: #ececec;
+            --bg: #fcfcfc;
+            --blue: #1a4fa3;
+            --blue-light: #eef3ff;
+        }
+        body { background: #fff; color: #000; font-family: 'Inter', sans-serif; line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* HEADER */
+        header { padding: 28px 0 12px; border-bottom: 2px solid #f0f0f0; }
+        .header-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+        .logo-area { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #000; }
+        .logo-icon { width: 48px; height: 48px; background: var(--red); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 24px; }
+        .logo-text h1 { font-size: 1.9rem; font-weight: 700; }
+        .logo-text span { font-size: 1rem; color: #3a3a3a; display: block; }
+        .header-right { display: flex; align-items: center; gap: 24px; }
+        .nav-links { display: flex; gap: 32px; font-weight: 500; }
+        .nav-links a { text-decoration: none; color: #000; font-size: 1.05rem; border-bottom: 2px solid transparent; padding-bottom: 4px; transition: color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--red); border-bottom-color: var(--red); }
+        .lang-btn { background: var(--red); color: white; border: none; border-radius: 20px; padding: 7px 18px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background 0.2s; }
+        .lang-btn:hover { background: var(--red-dark); }
+
+        /* PAGE HEADER */
+        .page-header { padding: 60px 0 30px; text-align: center; }
+        .page-header h1 { font-size: 3rem; font-weight: 800; margin-bottom: 20px; }
+        .page-header p { font-size: 1.2rem; color: #444; max-width: 600px; margin: 0 auto; }
+        .test-wrapper { max-width: 900px; margin: 0 auto 60px; padding: 0 24px; }
+
+        /* STATUS BAR */
+        .status-bar { display: flex; align-items: center; gap: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 14px 20px; margin-bottom: 24px; }
+        .status-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+        .status-dot.ok { background: #22c55e; }
+        .status-dot.err { background: #ef4444; }
+        .status-dot.wait { background: #f59e0b; animation: pulse 1s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+        .status-text { flex: 1; font-size: 0.9rem; }
+        .status-model { font-weight: 700; color: var(--red); }
+
+        /* INTRO */
+        .intro-screen { background: var(--bg); border: 1px solid var(--border); border-radius: 48px; padding: 60px 48px; text-align: center; }
+        .intro-icon { font-size: 5rem; margin-bottom: 24px; color: var(--red); }
+        .intro-screen h2 { font-size: 2rem; font-weight: 800; margin-bottom: 16px; }
+        .intro-screen p { color: #555; font-size: 1.1rem; line-height: 1.7; max-width: 520px; margin: 0 auto 36px; }
+        .intro-feats { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+        .feat { background: white; border: 1px solid var(--border); border-radius: 20px; padding: 20px 24px; min-width: 130px; text-align: center; }
+        .feat .fi { font-size: 2rem; margin-bottom: 8px; color: var(--red); }
+        .setup-hint { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 20px; padding: 20px 24px; text-align: left; font-size: 0.93rem; margin-bottom: 28px; }
+        .btn { padding: 14px 36px; border-radius: 60px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.2s; border: 2px solid var(--red); background: transparent; color: var(--red); text-decoration: none; display: inline-block; }
+        .btn.primary { background: var(--red); color: white; }
+        .btn:hover { transform: scale(1.03); }
+        .btn.primary:hover { background: var(--red-dark); }
+
+        /* QUESTION SCREEN */
+        .question-screen { display: none; }
+        .progress-wrap { margin-bottom: 28px; }
+        .prog-meta { display: flex; justify-content: space-between; font-size: 0.9rem; color: #777; margin-bottom: 10px; }
+        .prog-meta strong { color: var(--red); }
+        .prog-bar { width: 100%; height: 8px; background: #eaeaea; border-radius: 10px; overflow: hidden; }
+        .prog-fill { height: 100%; background: var(--red); border-radius: 10px; transition: width 0.5s ease; }
+        .history-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .hchip { background: white; border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 0.82rem; }
+        .hchip b { color: var(--red); }
+        .ai-row { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
+        .ai-ava { width: 52px; height: 52px; background: var(--red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white; }
+        .ai-bubble { background: var(--bg); border: 1px solid var(--border); border-radius: 0 24px 24px 24px; padding: 20px 24px; flex: 1; }
+        .ai-label { font-size: 0.82rem; font-weight: 700; color: var(--red); text-transform: uppercase; margin-bottom: 8px; }
+        .q-text { font-size: 1.3rem; font-weight: 700; line-height: 1.4; }
+        .dots { display: flex; gap: 6px; align-items: center; padding: 12px 0; }
+        .dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--red); animation: db 1.2s infinite; }
+        .dots span:nth-child(2) { animation-delay: 0.2s; }
+        .dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes db { 0%,60%,100% { transform:translateY(0); opacity:0.3; } 30% { transform:translateY(-8px); opacity:1; } }
+        .opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+        .opt-card { background: white; border: 2px solid var(--border); border-radius: 22px; padding: 20px 18px; cursor: pointer; display: flex; align-items: center; gap: 14px; transition: all 0.2s; }
+        .opt-card:hover { border-color: var(--red); transform: translateY(-2px); }
+        .opt-card.selected { border-color: var(--red); background: var(--red-light); }
+        .oic { font-size: 2rem; }
+        .otitle { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+        .odesc { font-size: 0.85rem; color: #666; }
+        .test-nav { display: flex; justify-content: flex-end; }
+        .err-box { background: #fff3f5; border: 1px solid #ffc0c9; border-radius: 14px; padding: 14px 18px; color: #8f1b34; font-size: 0.93rem; margin-top: 12px; display: none; }
+
+        /* RESULT SCREEN */
+        .result-screen { display: none; }
+        .result-card { background: var(--bg); border: 1px solid var(--border); border-radius: 48px; padding: 48px; text-align: center; }
+        .res-emoji { font-size: 4.5rem; margin-bottom: 20px; color: var(--red); }
+        .res-title { font-size: 1.9rem; font-weight: 800; margin-bottom: 12px; }
+        .res-sub { color: #555; font-size: 1.05rem; margin-bottom: 36px; }
+        .res-content { background: white; border: 1px solid var(--border); border-radius: 24px; padding: 28px 32px; text-align: left; font-size: 1rem; line-height: 1.85; margin-bottom: 28px; }
+        .res-content.loading { display: flex; align-items: center; gap: 14px; color: #888; font-style: italic; }
+
+        /* RANK BADGES */
+        .rank-badge { display: inline-block; width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: white; text-align: center; line-height: 32px; font-weight: 800; font-size: 0.9rem; margin-right: 10px; flex-shrink: 0; }
+        .rank-1 { background: linear-gradient(135deg, #ffd700, #ffb347); color: #333; }
+        .rank-2 { background: linear-gradient(135deg, #c0c0c0, #a0a0a0); }
+        .rank-3 { background: linear-gradient(135deg, #cd7f32, #b87333); }
+
+        .section-title { font-size: 1.5rem; font-weight: 700; margin: 32px 0 20px; padding-left: 16px; border-left: 5px solid var(--red); text-align: left; }
+        .section-subtitle { font-size: 0.9rem; color: #666; margin-top: -15px; margin-bottom: 20px; text-align: left; }
+
+        /* ШҚУ карталары */
+        .sku-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .sku-card { background: white; border: 2px solid var(--blue); border-radius: 24px; padding: 20px; transition: all 0.2s; text-align: left; cursor: pointer; position: relative; }
+        .sku-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(26,79,163,0.15); }
+        .sku-card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+        .sku-icon { font-size: 2.2rem; }
+        .sku-name { font-weight: 800; font-size: 1.1rem; color: var(--blue); }
+        .sku-code { font-size: 0.75rem; color: #888; margin-top: 2px; }
+        .sku-match-badge { background: var(--blue-light); color: var(--blue); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; margin-left: auto; }
+        .sku-desc { font-size: 0.85rem; color: #555; margin-bottom: 16px; line-height: 1.5; }
+        .sku-detail-btn { background: var(--blue); color: white; border: none; border-radius: 20px; padding: 8px 16px; font-size: 0.8rem; font-weight: 600; cursor: pointer; width: 100%; transition: background 0.2s; }
+        .sku-detail-btn:hover { background: #0e3d7a; }
+
+        /* ҚОСЫМША МАМАНДЫҚТАР */
+        .extra-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .extra-card { background: white; border: 1px solid var(--border); border-radius: 20px; padding: 18px; transition: all 0.2s; cursor: pointer; }
+        .extra-card:hover { border-color: var(--red); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(169,32,62,0.1); }
+        .extra-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .extra-icon { font-size: 1.8rem; }
+        .extra-name { font-weight: 700; font-size: 1rem; }
+        .extra-salary { font-size: 0.8rem; color: var(--red); font-weight: 600; margin-top: 4px; }
+        .extra-desc { font-size: 0.8rem; color: #666; line-height: 1.4; }
+        .extra-jobs { font-size: 0.75rem; color: #888; margin-top: 10px; padding-top: 8px; border-top: 1px solid #f0f0f0; }
+
+        /* МОДАЛЬ */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 5000; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.open { display: flex; }
+        .modal-box { background: white; border-radius: 32px; max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 36px; position: relative; }
+        .modal-close { position: absolute; top: 16px; right: 20px; background: #f0f0f0; border: none; border-radius: 50%; width: 36px; height: 36px; font-size: 1.3rem; cursor: pointer; }
+        .modal-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+        .modal-code { font-size: 0.85rem; color: #777; margin-bottom: 20px; }
+        .modal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+        .modal-stat { background: #f8f8f8; border-radius: 16px; padding: 14px; text-align: center; }
+        .modal-stat .ms-icon { font-size: 1.5rem; margin-bottom: 6px; }
+        .modal-stat .ms-label { font-size: 0.7rem; color: #888; }
+        .modal-stat .ms-value { font-weight: 700; font-size: 1rem; }
+        .modal-section { margin-bottom: 20px; }
+        .modal-section h4 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; color: var(--blue); }
+        .job-list { list-style: none; }
+        .job-list li { padding: 6px 0; padding-left: 20px; position: relative; font-size: 0.9rem; }
+        .job-list li::before { content: "▹"; position: absolute; left: 0; color: var(--red); }
+        .salary-range { background: #f0f9ff; border-radius: 12px; padding: 12px; margin: 12px 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+        .salary-item { text-align: center; flex: 1; }
+        .salary-item .level { font-size: 0.7rem; color: #888; }
+        .salary-item .amount { font-weight: 800; font-size: 1rem; color: var(--blue); }
+
+        .res-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+        footer { border-top: 1px solid #e0e0e0; padding: 48px 0 40px; margin-top: auto; }
+        .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
+        .footer-links a { color: #000; text-decoration: none; margin-left: 32px; }
+        .footer-links a:hover { color: var(--red); }
+        @media (max-width: 700px) {
+            .opts-grid { grid-template-columns: 1fr; }
+            .modal-grid { grid-template-columns: 1fr; }
+            .footer-links a { margin-left: 0; margin-right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-content">
+        <a href="index.html" class="logo-area">
+            <div class="logo-icon"><i class="fas fa-microchip"></i></div>
+            <div class="logo-text">
+                <h1>AI Career Agent</h1>
+                <span>мамандық таңдау навигаторы</span>
+            </div>
+        </a>
+        <div class="header-right">
+            <nav class="nav-links">
+                <a href="index.html">Басты бет</a>
+                <a href="professions.html">Мамандықтар</a>
+                <a href="test.html" class="active">Тестілеу</a>
+                <a href="contact.html">Байланыс</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container"><div class="page-header"><h1><i class="fas fa-brain"></i> AI Мамандық тесті</h1><p>5 сұраққа жауап беріңіз, AI сізге ең қолайлы мамандықтарды ұсынады</p></div></div>
+    <div class="test-wrapper">
+        <div class="status-bar" id="statusBar"><div class="status-dot wait" id="statusDot"></div><div class="status-text" id="statusText">Ollama байланысы тексерілуде...</div></div>
+        <div class="intro-screen" id="introScreen">
+            <div class="setup-hint" id="setupHint" style="display:none;"><i class="fas fa-exclamation-triangle"></i> <b>Ollama іске қосылмаған!</b><br><code>$env:OLLAMA_ORIGINS="*"; ollama serve</code></div>
+            <div class="intro-icon"><i class="fas fa-microchip"></i></div>
+            <h2>AI Career тестіне қош келдіңіз!</h2>
+            <p>AI сізге 5 сұрақ қояды. Жауаптарыңызға қарай ШҚУ мамандықтары мен қосымша кәсіптер ұсынылады.</p>
+            <div class="intro-feats"><div class="feat"><div class="fi"><i class="fas fa-lock"></i></div><p>Деректер жергілікті</p></div><div class="feat"><div class="fi"><i class="fas fa-bolt"></i></div><p>Жылдам AI</p></div><div class="feat"><div class="fi"><i class="fas fa-bullseye"></i></div><p>Дербес нәтиже</p></div></div>
+            <button class="btn primary" id="startBtn" onclick="startTest()"><i class="fas fa-play"></i> Тестті бастау →</button>
+        </div>
+        <div class="question-screen" id="questionScreen">
+            <div class="progress-wrap"><div class="prog-meta"><span id="progLabel">Сұрақ 1 / 5</span><strong id="progPct">20%</strong></div><div class="prog-bar"><div class="prog-fill" id="progFill" style="width:20%"></div></div></div>
+            <div class="history-wrap" id="historyWrap"></div>
+            <div class="ai-row"><div class="ai-ava"><i class="fas fa-robot"></i></div><div class="ai-bubble"><div class="ai-label"><i class="fas fa-question-circle"></i> AI сұрағы</div><div class="q-text" id="qText"></div></div></div>
+            <div class="opts-grid" id="optsGrid"></div>
+            <div class="err-box" id="errBox"></div>
+            <div class="test-nav"><button class="btn primary" id="nextBtn" onclick="nextQuestion()" disabled><i class="fas fa-arrow-right"></i> Келесі →</button></div>
+        </div>
+        <div class="result-screen" id="resultScreen">
+            <div class="result-card">
+                <div class="res-emoji"><i class="fas fa-trophy"></i></div>
+                <div class="res-title">Нәтиже дайын!</div>
+                <div class="res-sub">AI сіздің жауаптарыңызды талдады</div>
+                <div class="res-content loading" id="resContent"><div class="dots"><span></span><span></span><span></span></div> <i class="fas fa-spinner fa-pulse"></i> AI нәтижелерді талдауда...</div>
+                
+                <div class="section-title"><i class="fas fa-trophy"></i> Сізге ең қолайлы мамандықтар</div>
+                <div class="section-subtitle">AI талдауы бойынша үздік 3 мамандық</div>
+                <div id="rankContainer" style="margin-bottom: 30px;"><div class="dots"><span></span><span></span><span></span></div> Есептелуде...</div>
+
+                <div class="section-title"><i class="fas fa-university"></i> С.Аманжолов атындағы ШҚУ мамандықтары</div>
+                <div class="section-subtitle">Өскемен қ. — сіздің нәтижеңізге сай негізгі мамандықтар</div>
+                <div id="skuContainer" style="min-height: 100px;"><div class="dots"><span></span><span></span><span></span></div> Жүктелуде...</div>
+
+                <div class="section-title"><i class="fas fa-star"></i> Қосымша ұсыныстар</div>
+                <div class="section-subtitle">Сіздің қызығушылықтарыңызға сай басқа да мамандықтар</div>
+                <div id="extraContainer"><div class="dots"><span></span><span></span><span></span></div> Жүктелуде...</div>
+
+                <div class="res-actions"><button class="btn" onclick="restartTest()"><i class="fas fa-sync-alt"></i> Қайта өту</button><a class="btn primary" href="professions.html"><i class="fas fa-list"></i> Барлық мамандықтар →</a></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container footer-grid"><div class="footer-copyright">© 2025 AI Career Agent<br>Барлық құқықтар қорғалған.</div><div class="footer-links"><a href="#"><i class="fas fa-lock"></i> Құпиялық</a><a href="#"><i class="fas fa-question-circle"></i> Көмек</a><a href="#"><i class="fas fa-microchip"></i> AI Career</a></div></div>
+</footer>
+<div style="height:4px;background:#a9203e;width:100%;"></div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)"><div class="modal-box" id="modalBox"><button class="modal-close" onclick="closeModal(null)"><i class="fas fa-times"></i></button><div id="modalContent"></div></div></div>
+
+<script src="config.js"></script>
+<script src="ai-assistant.js"></script>
+<script>
+// ============================================================
+// ШҚУ МАМАНДЫҚТАРЫ (С.Аманжолов атындағы)
+// ============================================================
+const SKU_PROFESSIONS = [
+    { id: "6B06102", code: "6B06102", name_kk: "Ақпараттық жүйелер", name_ru: "Информационные системы", icon: "fa-database", direction: "it", keywords: ["информатика","компьютер","бағдарлама","code","жүйе","it"],
+      desc_kk: "Ақпараттық жүйелерді жобалау, енгізу және сүйемелдеу. Дерекқорлар, веб-технологиялар, корпоративтік жүйелер.",
+      jobs_kk: ["Жүйелік әкімші", "Дерекқор әкімшісі", "IT-маман", "Жүйелік аналитик", "ERP-консультант"],
+      salary: { start: 250000, middle: 450000, senior: 800000 } },
+    { id: "6B06101", code: "6B06101", name_kk: "Робототехника және жасанды интеллект", name_ru: "Робототехника и ИИ", icon: "fa-robot", direction: "robotics", keywords: ["робот","жасанды интеллект","бағдарлама","техника","механика","электроника"],
+      desc_kk: "Роботтарды жобалау, басқару жүйелері, компьютерлік көру, машиналық оқыту.",
+      jobs_kk: ["Робототехник", "AI инженері", "Компьютерлік көру маманы", "Автоматтандыру инженері"],
+      salary: { start: 280000, middle: 520000, senior: 950000 } },
+    { id: "6B06104", code: "6B06104", name_kk: "Бизнес-аналитика және Digital-маркетинг", name_ru: "Бизнес-аналитика и Digital-маркетинг", icon: "fa-chart-line", direction: "analytics", keywords: ["бизнес","маркетинг","аналитика","сандық","деректер","сату"],
+      desc_kk: "Бизнес процестерді талдау, деректерді визуализациялау, цифрлық маркетинг стратегиялары.",
+      jobs_kk: ["Бизнес-аналитик", "Digital-маркетолог", "Деректер аналитигі", "BI-маман", "SMM-менеджер"],
+      salary: { start: 220000, middle: 400000, senior: 700000 } },
+    { id: "6B06103", code: "6B06103", name_kk: "Компьютерлік мехатроника", name_ru: "Компьютерная мехатроника", icon: "fa-gear", direction: "mechatronics", keywords: ["мехатроника","робот","компьютер","техника","электроника","механика"],
+      desc_kk: "Механикалық, электронды және компьютерлік жүйелерді интеграциялау. Өнеркәсіптік роботтар мен автоматтандырылған желілер.",
+      jobs_kk: ["Мехатроник инженері", "Өнеркәсіптік роботтар маманы", "Автоматтандыру инженері", "CNC-оператор"],
+      salary: { start: 260000, middle: 480000, senior: 850000 } },
+    { id: "6B01513", code: "6B01513", name_kk: "Математика", name_ru: "Математика", icon: "fa-calculator", direction: "math", keywords: ["математика","есеп","сандар","логика","есептеу"],
+      desc_kk: "Математикалық модельдеу, статистика, деректерді талдау. Мектепте және жоғары оқу орындарында сабақ беру.",
+      jobs_kk: ["Математика мұғалімі", "Деректер талдаушысы", "Актуарий", "Математик-зерттеуші", "Бизнес-аналитик"],
+      salary: { start: 180000, middle: 350000, senior: 600000 } },
+    { id: "6B01518", code: "6B01518", name_kk: "Физика", name_ru: "Физика", icon: "fa-bolt", direction: "physics", keywords: ["физика","энергия","механика","квант","ядро"],
+      desc_kk: "Физикалық құбылыстарды зерттеу, ғылыми-зерттеу жұмыстары, білім беру.",
+      jobs_kk: ["Физика мұғалімі", "Ғылыми қызметкер", "Ядролық физик", "Инженер-физик", "Зертханашы"],
+      salary: { start: 200000, middle: 380000, senior: 650000 } },
+    { id: "6B01515", code: "6B01515", name_kk: "Химия", name_ru: "Химия", icon: "fa-flask", direction: "chemistry", keywords: ["химия","реакция","заттар","лаборатория","зертхана"],
+      desc_kk: "Химиялық зерттеулер, сапаны бақылау, өндірістік процестер, білім беру.",
+      jobs_kk: ["Химия мұғалімі", "Химик-зерттеуші", "Сапа бақылау маманы", "Лаборант", "Химик-технолог"],
+      salary: { start: 190000, middle: 360000, senior: 620000 } },
+    { id: "6B01516", code: "6B01516", name_kk: "Биология", name_ru: "Биология", icon: "fa-microscope", direction: "biology", keywords: ["биология","тірі","ағза","табиғат","өсімдік"],
+      desc_kk: "Тірі организмдерді зерттеу, экологиялық мониторинг, білім беру.",
+      jobs_kk: ["Биология мұғалімі", "Биолог-зерттеуші", "Эколог", "Микробиолог", "Генетик"],
+      salary: { start: 180000, middle: 340000, senior: 580000 } },
+    { id: "6B01517", code: "6B01517", name_kk: "География", name_ru: "География", icon: "fa-globe", direction: "geography", keywords: ["география","карта","жер","табиғат","климат"],
+      desc_kk: "Жер беті процестерін зерттеу, картография, туризм, білім беру.",
+      jobs_kk: ["География мұғалімі", "Картограф", "Геолог", "Туризм маманы", "Эколог"],
+      salary: { start: 170000, middle: 320000, senior: 550000 } },
+    { id: "6B01602", code: "6B01602", name_kk: "Тарих және қоғамтану", name_ru: "История и обществознание", icon: "fa-landmark", direction: "history", keywords: ["тарих","қоғам","өткен","мәдениет","әлеумет"],
+      desc_kk: "Тарихи процестерді зерттеу, мұрағат ісі, музей ісі, білім беру.",
+      jobs_kk: ["Тарих мұғалімі", "Мұрағатшы", "Музей қызметкері", "Тарихшы-зерттеуші", "Саясаттанушы"],
+      salary: { start: 170000, middle: 310000, senior: 520000 } },
+    { id: "6B01701", code: "6B01701", name_kk: "Қазақ тілі мен әдебиеті", name_ru: "Казахский язык и литература", icon: "fa-book", direction: "kazakh", keywords: ["қазақ тілі","әдебиет","тіл","жазу","сөз"],
+      desc_kk: "Қазақ тілі мен әдебиетін оқыту, тіл білімі, аударма ісі.",
+      jobs_kk: ["Қазақ тілі мұғалімі", "Аудармашы", "Редактор", "Журналист", "Копирайтер"],
+      salary: { start: 160000, middle: 300000, senior: 500000 } },
+    { id: "6B01706", code: "6B01706", name_kk: "Ағылшын тілі", name_ru: "Английский язык", icon: "fa-language", direction: "english", keywords: ["ағылшын","english","тіл","халықаралық","шетел"],
+      desc_kk: "Ағылшын тілін оқыту, аударма, халықаралық байланыс.",
+      jobs_kk: ["Ағылшын тілі мұғалімі", "Аудармашы", "Халықаралық компания маманы", "Тіл маманы", "Гид"],
+      salary: { start: 180000, middle: 350000, senior: 600000 } },
+    { id: "6B01408", code: "6B01408", name_kk: "Дене шынықтыру және спорт", name_ru: "Физическая культура и спорт", icon: "fa-person-running", direction: "sport", keywords: ["дене","спорт","жаттығу","күш","денсаулық"],
+      desc_kk: "Дене тәрбиесі сабақтарын өткізу, спорттық жаттықтыру, салауатты өмір салтын насихаттау.",
+      jobs_kk: ["Дене шынықтыру мұғалімі", "Спорт жаттықтырушысы", "Фитнес-тренер", "Спорт менеджері", "Массажист"],
+      salary: { start: 150000, middle: 280000, senior: 500000 } },
+    { id: "6B03101", code: "6B03101", name_kk: "Психология", name_ru: "Психология", icon: "fa-brain", direction: "psychology", keywords: ["психология","адамдар","көмек","түсіну","тәрбие","бала"],
+      desc_kk: "Психологиялық кеңес беру, диагностика, тренингтер, ұйымдық психология.",
+      jobs_kk: ["Психолог", "Психотерапевт", "HR-маман", "Отбасылық кеңесші", "Мектеп психологі"],
+      salary: { start: 200000, middle: 380000, senior: 650000 } },
+    { id: "6B04201", code: "6B04201", name_kk: "Құқықтану", name_ru: "Юриспруденция", icon: "fa-scale-balanced", direction: "law", keywords: ["құқық","заң","әділет","сот","келісім"],
+      desc_kk: "Құқықтық кеңес беру, құжаттар дайындау, сотта мүддені қорғау.",
+      jobs_kk: ["Заңгер", "Адвокат", "Прокурор", "Судья", "Корпоративтік заңгер", "Нотариус"],
+      salary: { start: 220000, middle: 450000, senior: 800000 } },
+    { id: "6B05202", code: "6B05202", name_kk: "Экология", name_ru: "Экология", icon: "fa-tree", direction: "ecology", keywords: ["экология","табиғат","қоршаған","орта","қорғау"],
+      desc_kk: "Қоршаған ортаны қорғау, экологиялық мониторинг, табиғатты пайдалану.",
+      jobs_kk: ["Эколог", "Табиғат қорғау инспекторы", "Экологиялық кеңесші", "Лаборант", "Қалдықтарды басқару маманы"],
+      salary: { start: 180000, middle: 330000, senior: 550000 } },
+    { id: "6B11101", code: "6B11101", name_kk: "Туризм", name_ru: "Туризм", icon: "fa-plane", direction: "tourism", keywords: ["туризм","саяхат","демалыс","қонақ","маршрут"],
+      desc_kk: "Туристік маршруттарды ұйымдастыру, гидтік қызмет, қонақ үй бизнесі.",
+      jobs_kk: ["Туроператор", "Гид", "Қонақ үй менеджері", "Туризм маманы", "Экскурсия жетекшісі"],
+      salary: { start: 160000, middle: 300000, senior: 520000 } }
+];
+
+// ============================================================
+// ҚОСЫМША МАМАНДЫҚТАР
+// ============================================================
+const EXTRA_PROFESSIONS = [
+    { id: "extra_ds", name_kk: "Data Scientist", name_ru: "Data Scientist", icon: "fa-chart-line", direction: "it", keywords: ["деректер","аналитика","математика","статистика","сандар"],
+      desc_kk: "Үлкен деректерді талдап, болжамдық модельдер құрады.",
+      jobs_kk: ["Data Scientist", "Деректер аналитигі", "ML инженері", "Business Intelligence маманы"],
+      salary: { start: 400000, middle: 750000, senior: 1400000 } },
+    { id: "extra_ai", name_kk: "AI инженері", name_ru: "AI инженер", icon: "fa-microchip", direction: "it", keywords: ["жасанды интеллект","бағдарлама","нейрожелі","модель"],
+      desc_kk: "Жасанды интеллект жүйелерін әзірлеу, нейрожелілерді оқыту.",
+      jobs_kk: ["AI инженері", "ML инженері", "NLP маманы", "Компьютерлік көру инженері"],
+      salary: { start: 450000, middle: 850000, senior: 1600000 } },
+    { id: "extra_psycho", name_kk: "Клиникалық психолог", name_ru: "Клинический психолог", icon: "fa-heartbeat", direction: "psychology", keywords: ["психология","көмек","адамдар","емдеу","науқас"],
+      desc_kk: "Психикалық бұзылуларды диагностикалау және емдеу, психотерапия.",
+      jobs_kk: ["Клиникалық психолог", "Психотерапевт", "Реабилитолог", "Кризистік кеңесші"],
+      salary: { start: 250000, middle: 500000, senior: 900000 } },
+    { id: "extra_lawyer", name_kk: "Корпоративтік заңгер", name_ru: "Корпоративный юрист", icon: "fa-building", direction: "law", keywords: ["заң","құқық","бизнес","келісім","компания"],
+      desc_kk: "Компаниялардың құқықтық мәселелерін шешу, келісімшарттар дайындау.",
+      jobs_kk: ["Корпоративтік заңгер", "Келісімшарт заңгері", "Салық заңгері", "Халықаралық заңгер"],
+      salary: { start: 300000, middle: 600000, senior: 1200000 } },
+    { id: "extra_marketing", name_kk: "Digital-маркетолог", name_ru: "Digital-маркетолог", icon: "fa-bullhorn", direction: "marketing", keywords: ["маркетинг","жарнама","smm","контент","сату"],
+      desc_kk: "Цифрлық арналар арқылы тауарлар мен қызметтерді жылжыту.",
+      jobs_kk: ["Digital-маркетолог", "SMM-менеджер", "Контент-менеджер", "SEO-маман", "Таргетолог"],
+      salary: { start: 200000, middle: 400000, senior: 700000 } },
+    { id: "extra_designer", name_kk: "UX/UI дизайнер", name_ru: "UX/UI дизайнер", icon: "fa-palette", direction: "design", keywords: ["дизайн","сурет","интерфейс","сайт","қосымша"],
+      desc_kk: "Веб-сайттар мен қосымшалардың ыңғайлы интерфейсін жасау.",
+      jobs_kk: ["UX/UI дизайнер", "Графикалық дизайнер", "Веб-дизайнер", "Продукт дизайнері"],
+      salary: { start: 250000, middle: 480000, senior: 850000 } },
+    { id: "extra_finance", name_kk: "Қаржы аналитигі", name_ru: "Финансовый аналитик", icon: "fa-coins", direction: "finance", keywords: ["қаржы","ақша","банк","инвестиция","бюджет"],
+      desc_kk: "Қаржылық есептерді талдау, инвестициялық жобаларды бағалау.",
+      jobs_kk: ["Қаржы аналитигі", "Инвестициялық кеңесші", "Банк маманы", "Бухгалтер-аналитик"],
+      salary: { start: 280000, middle: 520000, senior: 950000 } },
+    { id: "extra_teacher", name_kk: "Мектеп мұғалімі", name_ru: "Школьный учитель", icon: "fa-chalkboard-user", direction: "pedagogy", keywords: ["оқыту","мектеп","бала","педагог","білім"],
+      desc_kk: "Мектепте пәндерден сабақ беру, оқушыларды тәрбиелеу.",
+      jobs_kk: ["Пән мұғалімі", "Сынып жетекшісі", "Тьютор", "Педагог-ұйымдастырушы"],
+      salary: { start: 150000, middle: 280000, senior: 500000 } }
+];
+
+// ============================================================
+// ТІЛ ЖҮЙЕСІ
+// ============================================================
+let currentLang = localStorage.getItem('aiCareerLang') || 'kk';
+if (window.currentLang !== currentLang) window.currentLang = currentLang;
+
+function t(key) { const tr = { kk: { start: "Бастаушы", middle: "Орта", senior: "Тәжірибелі", month: "₸/ай" }, ru: { start: "Начинающий", middle: "Средний", senior: "Опытный", month: "₸/мес" } }; return tr[currentLang][key] || key; }
+
+function toggleLang() { currentLang = currentLang === 'kk' ? 'ru' : 'kk'; localStorage.setItem('aiCareerLang', currentLang); window.currentLang = currentLang; document.getElementById('globalLangBtn').textContent = currentLang === 'kk' ? 'RU' : 'ҚЗ'; window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: currentLang } })); }
+document.getElementById('globalLangBtn').onclick = toggleLang;
+document.getElementById('globalLangBtn').textContent = currentLang === 'kk' ? 'RU' : 'ҚЗ';
+
+// ============================================================
+// OLLAMA КОНФИГУРАЦИЯСЫ
+// ============================================================
+const OLLAMA_BASE = (typeof CONFIG !== 'undefined' && CONFIG.OLLAMA_URL) ? CONFIG.OLLAMA_URL : 'http://localhost:11434';
+const OLLAMA_MODEL = (typeof CONFIG !== 'undefined' && CONFIG.OLLAMA_MODEL) ? CONFIG.OLLAMA_MODEL : 'qwen2.5:7b';
+const OLLAMA_URL = OLLAMA_BASE + '/api/generate';
+
+let currentQ = 0, answers = [], selectedIndex = null, isBusy = false, ollamaOnline = false;
+
+async function checkOllama() {
+    try {
+        const res = await fetch(OLLAMA_BASE + '/api/tags', { signal: AbortSignal.timeout(4000) });
+        if (!res.ok) throw new Error();
+        ollamaOnline = true;
+        document.getElementById('statusDot').className = 'status-dot ok';
+        document.getElementById('statusText').innerHTML = '<i class="fas fa-check-circle"></i> Ollama жұмыс істейді — <span class="status-model">' + OLLAMA_MODEL + '</span>';
+        document.getElementById('setupHint').style.display = 'none';
+        document.getElementById('startBtn').disabled = false;
+    } catch(e) {
+        ollamaOnline = false;
+        document.getElementById('statusDot').className = 'status-dot err';
+        document.getElementById('statusText').innerHTML = '<i class="fas fa-exclamation-circle"></i> Ollama іске қосылмаған. PowerShell: <code>$env:OLLAMA_ORIGINS="*"; ollama serve</code>';
+        document.getElementById('setupHint').style.display = 'block';
+        document.getElementById('startBtn').disabled = true;
+    }
+}
+
+async function startTest() {
+    if (!ollamaOnline) { alert('Ollama іске қосылмаған'); return; }
+    document.getElementById('introScreen').style.display = 'none';
+    document.getElementById('questionScreen').style.display = 'block';
+    currentQ = 0; answers = [];
+    await loadQuestion();
+}
+
+async function loadQuestion() {
+    isBusy = true;
+    document.getElementById('nextBtn').disabled = true;
+    const progress = (currentQ / 5) * 100;
+    document.getElementById('progFill').style.width = progress + '%';
+    document.getElementById('progPct').textContent = Math.round(progress) + '%';
+    document.getElementById('progLabel').textContent = `Сұрақ ${currentQ + 1} / 5`;
+    renderHistory();
+    document.getElementById('qText').innerHTML = '<div class="dots"><span></span><span></span><span></span></div>';
+    try {
+        const questionData = await generateQuestion();
+        renderQuestion(questionData);
+        isBusy = false;
+    } catch(err) { isBusy = false; showError(err.message); }
+}
+
+async function generateQuestion() {
+    let historyCtx = '';
+    if (answers.length > 0) historyCtx = 'Өткен жауаптар:\n' + answers.map((a,i)=>`${i+1}. ${a.answer}`).join('\n');
+    const prompt = `Сен кәсіптік бағдар беруші AI. Қазақстандық оқушыға мамандық таңдауға көмектес. ${currentQ === 0 ? 'Бірінші сұрақ: оқушының қызығушылығын анықта.' : ''} ${historyCtx}
+ТЕК JSON: {"question":"сұрақ","options":[{"icon":"😊","title":"жауап","desc":"сипат"}]} 4 нұсқа болсын. Қазақ тілінде.`;
+    const resp = await fetch(OLLAMA_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: OLLAMA_MODEL, prompt, stream: false, options: { temperature: 0.9, num_predict: 600 } }) });
+    const data = await resp.json();
+    let raw = data.response || '';
+    const s = raw.indexOf('{'), e = raw.lastIndexOf('}');
+    return JSON.parse(raw.substring(s, e+1));
+}
+
+function renderQuestion(data) {
+    document.getElementById('qText').textContent = data.question;
+    const grid = document.getElementById('optsGrid');
+    grid.innerHTML = '';
+    selectedIndex = null;
+    data.options.forEach((opt, idx) => {
+        const card = document.createElement('div');
+        card.className = 'opt-card';
+        card.innerHTML = `<div class="oic">${opt.icon || '<i class="fas fa-question"></i>'}</div><div><div class="otitle">${opt.title}</div><div class="odesc">${opt.desc || ''}</div></div>`;
+        card.onclick = () => selectAnswer(idx, opt.title, data.question);
+        grid.appendChild(card);
+    });
+}
+
+function selectAnswer(idx, title, question) {
+    if (isBusy) return;
+    selectedIndex = idx;
+    document.querySelectorAll('.opt-card').forEach((c,i) => c.classList.toggle('selected', i===idx));
+    answers[currentQ] = { question, answer: title };
+    document.getElementById('nextBtn').disabled = false;
+}
+
+function nextQuestion() {
+    if (selectedIndex === null) return;
+    currentQ++;
+    if (currentQ < 5) loadQuestion();
+    else showResult();
+}
+
+function renderHistory() {
+    const wrap = document.getElementById('historyWrap');
+    wrap.innerHTML = '';
+    answers.slice(0, currentQ).forEach((a,i) => { const chip = document.createElement('div'); chip.className = 'hchip'; chip.innerHTML = `<b><i class="fas fa-question"></i> С${i+1}</b>: ${a.answer.substring(0,30)}`; wrap.appendChild(chip); });
+}
+
+function showResult() {
+    document.getElementById('questionScreen').style.display = 'none';
+    document.getElementById('resultScreen').style.display = 'block';
+    generateRecommendations();
+}
+
+function generateRecommendations() {
+    const allText = answers.map(a => a.answer.toLowerCase() + ' ' + a.question.toLowerCase()).join(' ');
+    
+    const skuScored = SKU_PROFESSIONS.map(prof => {
+        let score = 0;
+        prof.keywords.forEach(kw => { if (allText.includes(kw)) score += 3; });
+        if (prof.direction === 'it' && (allText.includes('информатика') || allText.includes('компьютер'))) score += 5;
+        if (prof.direction === 'math' && allText.includes('математика')) score += 5;
+        if (prof.direction === 'chemistry' && allText.includes('химия')) score += 5;
+        if (prof.direction === 'biology' && allText.includes('биология')) score += 5;
+        if (prof.direction === 'physics' && allText.includes('физика')) score += 5;
+        if (prof.direction === 'psychology' && (allText.includes('психология') || allText.includes('адам'))) score += 5;
+        if (prof.direction === 'sport' && (allText.includes('дене') || allText.includes('спорт'))) score += 5;
+        if (prof.direction === 'law' && (allText.includes('құқық') || allText.includes('заң'))) score += 5;
+        if (prof.direction === 'english' && (allText.includes('ағылшын') || allText.includes('english'))) score += 5;
+        if (prof.direction === 'kazakh' && allText.includes('қазақ тілі')) score += 5;
+        if (prof.direction === 'history' && allText.includes('тарих')) score += 5;
+        if (prof.direction === 'geography' && allText.includes('география')) score += 5;
+        if (prof.direction === 'tourism' && allText.includes('туризм')) score += 5;
+        if (prof.direction === 'ecology' && allText.includes('экология')) score += 5;
+        return { ...prof, score };
+    });
+    
+    const top3Ranks = skuScored.sort((a,b) => b.score - a.score).slice(0, 3);
+    const maxRankScore = Math.max(...top3Ranks.map(p => p.score), 1);
+    const ranked = top3Ranks.map((p, idx) => ({ ...p, matchPct: Math.min(Math.max(Math.round((p.score / maxRankScore) * 35 + 55), 55), 98), rank: idx + 1 }));
+    renderRankings(ranked);
+    
+    const topSku = skuScored.sort((a,b) => b.score - a.score).slice(0, 6);
+    const maxScore = Math.max(...topSku.map(p => p.score), 1);
+    const skuWithMatch = topSku.map(p => ({ ...p, matchPct: Math.min(Math.max(Math.round((p.score / maxScore) * 35 + 50), 50), 98) }));
+    
+    const extraScored = EXTRA_PROFESSIONS.map(prof => {
+        let score = 0;
+        prof.keywords.forEach(kw => { if (allText.includes(kw)) score += 3; });
+        return { ...prof, score };
+    });
+    const topExtra = extraScored.sort((a,b) => b.score - a.score).slice(0, 6);
+    
+    renderSkuProfs(skuWithMatch);
+    renderExtraProfs(topExtra);
+    
+    document.getElementById('resContent').classList.remove('loading');
+    document.getElementById('resContent').innerHTML = `<p><i class="fas fa-clipboard-list"></i> Сіздің жауаптарыңызға сәйкес төмендегі мамандықтар ұсынылады.</p><p><i class="fas fa-lightbulb"></i> Кеңес: Өзіңізге ұнаған мамандықты тереңірек зерттеңіз.</p>`;
+}
+
+function renderRankings(profs) {
+    const container = document.getElementById('rankContainer');
+    if (!profs.length) { container.innerHTML = '<p>Рангтер анықталмады</p>'; return; }
+    const rankNames = ['<i class="fas fa-trophy"></i> 1-орын', '<i class="fas fa-medal"></i> 2-орын', '<i class="fas fa-medal"></i> 3-орын'];
+    container.innerHTML = '<div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center;">' + profs.map((p, i) => `
+        <div style="background:white; border-radius:24px; padding:20px; text-align:center; min-width:200px; box-shadow:0 4px 15px rgba(0,0,0,0.05); cursor:pointer; transition:all 0.2s;" onclick="openSkuModal('${p.id}')">
+            <div style="font-size:2rem; color:var(--red);"><i class="fas ${p.icon}"></i></div>
+            <div style="font-weight:800; font-size:1.1rem; margin:10px 0 5px;">${currentLang === 'kk' ? p.name_kk : p.name_ru}</div>
+            <div style="background:${i===0?'#ffd700':i===1?'#c0c0c0':'#cd7f32'}; color:${i===0?'#333':'white'}; padding:4px 12px; border-radius:20px; display:inline-block; font-size:0.8rem; font-weight:700;">${rankNames[i]}</div>
+            <div style="margin-top:10px; font-size:0.9rem; color:var(--blue);"><i class="fas fa-percent"></i> ${p.matchPct}% сәйкес</div>
+        </div>
+    `).join('') + '</div>';
+}
+
+function renderSkuProfs(profs) {
+    const container = document.getElementById('skuContainer');
+    if (!profs.length) { container.innerHTML = '<p>Сәйкес мамандықтар табылмады</p>'; return; }
+    container.innerHTML = '<div class="sku-grid">' + profs.map(p => `
+        <div class="sku-card" onclick="openSkuModal('${p.id}')">
+            <div class="sku-card-header">
+                <div class="sku-icon"><i class="fas ${p.icon}"></i></div>
+                <div><div class="sku-name">${currentLang === 'kk' ? p.name_kk : p.name_ru}</div><div class="sku-code">${p.code}</div></div>
+                <div class="sku-match-badge"><i class="fas fa-percent"></i> ${p.matchPct}% сәйкес</div>
+            </div>
+            <div class="sku-desc">${(currentLang === 'kk' ? p.desc_kk : (p.desc_ru || p.desc_kk)).substring(0, 100) + '...'}</div>
+            <button class="sku-detail-btn"><i class="fas fa-info-circle"></i> Толығырақ →</button>
+        </div>
+    `).join('') + '</div>';
+}
+
+function renderExtraProfs(profs) {
+    const container = document.getElementById('extraContainer');
+    if (!profs.length) { container.innerHTML = '<p>Қосымша ұсыныстар жоқ</p>'; return; }
+    container.innerHTML = '<div class="extra-grid">' + profs.map(p => `
+        <div class="extra-card" onclick="openExtraModal('${p.id}')">
+            <div class="extra-header">
+                <div class="extra-icon"><i class="fas ${p.icon}"></i></div>
+                <div><div class="extra-name">${currentLang === 'kk' ? p.name_kk : p.name_ru}</div><div class="extra-salary"><i class="fas fa-tenge-sign"></i> ${formatSalary(p.salary.start)} - ${formatSalary(p.salary.senior)}</div></div>
+            </div>
+            <div class="extra-desc">${currentLang === 'kk' ? p.desc_kk : (p.desc_ru || p.desc_kk)}</div>
+            <div class="extra-jobs"><i class="fas fa-briefcase"></i> ${(currentLang === 'kk' ? p.jobs_kk : (p.jobs_ru || p.jobs_kk)).slice(0,3).join(' • ')}</div>
+        </div>
+    `).join('') + '</div>';
+}
+
+function formatSalary(amount) { return (amount / 1000).toFixed(0) + 'к ' + t('month'); }
+
+function openSkuModal(id) {
+    const prof = SKU_PROFESSIONS.find(p => p.id === id);
+    if (!prof) return;
+    const name = currentLang === 'kk' ? prof.name_kk : prof.name_ru;
+    const jobs = currentLang === 'kk' ? prof.jobs_kk : (prof.jobs_ru || prof.jobs_kk);
+    const desc = currentLang === 'kk' ? prof.desc_kk : (prof.desc_ru || prof.desc_kk);
+    document.getElementById('modalContent').innerHTML = `
+        <div class="modal-title"><i class="fas ${prof.icon}"></i> ${name}</div>
+        <div class="modal-code">${prof.code}</div>
+        <div class="modal-grid">
+            <div class="modal-stat"><div class="ms-icon"><i class="fas fa-university"></i></div><div class="ms-label">Университет</div><div class="ms-value">С.Аманжолов атындағы ШҚУ</div></div>
+            <div class="modal-stat"><div class="ms-icon"><i class="fas fa-calendar-alt"></i></div><div class="ms-label">Оқу мерзімі</div><div class="ms-value">4 жыл</div></div>
+            <div class="modal-stat"><div class="ms-icon"><i class="fas fa-bullseye"></i></div><div class="ms-label">Өту балы</div><div class="ms-value">50-70 балл</div></div>
+        </div>
+        <div class="modal-section"><h4><i class="fas fa-info-circle"></i> Бағдарлама сипаттамасы</h4><p>${desc}</p></div>
+        <div class="modal-section"><h4><i class="fas fa-briefcase"></i> Кім болып жұмыс істей алады?</h4><ul class="job-list">${jobs.map(j => `<li>${j}</li>`).join('')}</ul></div>
+        <div class="modal-section"><h4><i class="fas fa-tenge-sign"></i> Жалақы (айлық)</h4><div class="salary-range">
+            <div class="salary-item"><div class="level">${t('start')}</div><div class="amount">${formatSalary(prof.salary.start)}</div></div>
+            <div class="salary-item"><div class="level">${t('middle')}</div><div class="amount">${formatSalary(prof.salary.middle)}</div></div>
+            <div class="salary-item"><div class="level">${t('senior')}</div><div class="amount">${formatSalary(prof.salary.senior)}</div></div>
+        </div></div>
+    `;
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function openExtraModal(id) {
+    const prof = EXTRA_PROFESSIONS.find(p => p.id === id);
+    if (!prof) return;
+    const name = currentLang === 'kk' ? prof.name_kk : prof.name_ru;
+    const jobs = currentLang === 'kk' ? prof.jobs_kk : (prof.jobs_ru || prof.jobs_kk);
+    const desc = currentLang === 'kk' ? prof.desc_kk : (prof.desc_ru || prof.desc_kk);
+    document.getElementById('modalContent').innerHTML = `
+        <div class="modal-title"><i class="fas ${prof.icon}"></i> ${name}</div>
+        <div class="modal-section"><h4><i class="fas fa-info-circle"></i> Мамандық сипаттамасы</h4><p>${desc}</p></div>
+        <div class="modal-section"><h4><i class="fas fa-briefcase"></i> Кім болып жұмыс істей алады?</h4><ul class="job-list">${jobs.map(j => `<li>${j}</li>`).join('')}</ul></div>
+        <div class="modal-section"><h4><i class="fas fa-tenge-sign"></i> Жалақы (айлық)</h4><div class="salary-range">
+            <div class="salary-item"><div class="level">${t('start')}</div><div class="amount">${formatSalary(prof.salary.start)}</div></div>
+            <div class="salary-item"><div class="level">${t('middle')}</div><div class="amount">${formatSalary(prof.salary.middle)}</div></div>
+            <div class="salary-item"><div class="level">${t('senior')}</div><div class="amount">${formatSalary(prof.salary.senior)}</div></div>
+        </div></div>
+    `;
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) { if(e && e.target !== document.getElementById('modalOverlay')) return; document.getElementById('modalOverlay').classList.remove('open'); document.body.style.overflow = ''; }
+function restartTest() { currentQ=0; answers=[]; document.getElementById('resultScreen').style.display='none'; document.getElementById('introScreen').style.display='block'; }
+function showError(msg) { const box=document.getElementById('errBox'); box.textContent=msg; box.style.display='block'; setTimeout(()=>box.style.display='none',5000); }
+
+window.startTest=startTest; window.nextQuestion=nextQuestion; window.restartTest=restartTest; window.openSkuModal=openSkuModal; window.openExtraModal=openExtraModal; window.closeModal=closeModal;
+checkOllama();
+</script>
+</body>
+</html>

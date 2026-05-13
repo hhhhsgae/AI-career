@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мамандықтар тізімі | AI Career Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #101010;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        header {
+            padding: 24px 0 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: #000;
+        }
+
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            background: #a9203e;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 24px;
+            box-shadow: 0 8px 18px -8px rgba(169,32,62,0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            font-size: 0.95rem;
+            color: #3a3a3a;
+            display: block;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+            font-size: 1rem;
+            padding-bottom: 6px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.15s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            border-bottom-color: #a9203e;
+            color: #a9203e;
+        }
+
+        .page-header {
+            padding: 60px 0 30px;
+        }
+
+        .page-header h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: #444;
+            max-width: 700px;
+        }
+
+        .search-section {
+            background: #fafafa;
+            border-radius: 48px;
+            padding: 32px 36px;
+            margin: 40px 0 20px;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 60px;
+            padding: 4px 20px 4px 28px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #eaeaea;
+            margin-bottom: 28px;
+            transition: box-shadow 0.2s;
+        }
+
+        .search-box:focus-within {
+            box-shadow: 0 6px 18px rgba(169,32,62,0.08);
+            border-color: #a9203e;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            padding: 18px 0;
+            font-size: 1.1rem;
+            width: 100%;
+            outline: none;
+        }
+
+        .search-box span {
+            color: #a9203e;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .category-filter {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 28px;
+            border-radius: 40px;
+            background: transparent;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #2c2c2c;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            background: #f2f2f2;
+        }
+
+        .filter-btn.active {
+            background: #a9203e;
+            color: white;
+        }
+
+        .category-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 56px 0 32px;
+            border-left: 8px solid #a9203e;
+            padding-left: 24px;
+            letter-spacing: -0.01em;
+        }
+
+        .professions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 20px 0 30px;
+        }
+
+        .profession-card {
+            background: #ffffff;
+            border-radius: 36px;
+            padding: 28px;
+            transition: background 0.25s, box-shadow 0.25s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .profession-card:hover {
+            background: #f8f8fa;
+            box-shadow: 0 20px 35px -20px rgba(0,0,0,0.15);
+        }
+
+        .profession-icon {
+            width: 68px;
+            height: 68px;
+            background: #f1f1f1;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #a9203e;
+            margin-bottom: 20px;
+            transition: background 0.2s;
+        }
+
+        .profession-card:hover .profession-icon {
+            background: #eaeaea;
+        }
+
+        .profession-card h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .profession-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        .tag {
+            background: transparent;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #444;
+            border: 1px solid #ddd;
+        }
+
+        .salary-range {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #a9203e;
+            margin: 15px 0 12px;
+        }
+
+        .profession-desc {
+            color: #2e2e2e;
+            margin-bottom: 22px;
+            font-size: 0.98rem;
+            line-height: 1.5;
+        }
+
+        .detail-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #a9203e;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .detail-link:hover {
+            border-bottom-color: #a9203e;
+        }
+
+        footer {
+            border-top: 1px solid #eee;
+            padding: 48px 0 36px;
+            margin-top: 70px;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            color: #5a5a5a;
+        }
+
+        .footer-links a {
+            color: #000;
+            text-decoration: none;
+            margin-left: 36px;
+            font-size: 0.95rem;
+        }
+        
+        .footer-links a:hover {
+            color: #a9203e;
+        }
+
+        @media (max-width: 600px) {
+            .page-header h1 { font-size: 2.5rem; }
+            .search-section { padding: 24px; }
+            .footer-links a { margin-left: 0; margin-right: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo-area">
+                <div class="logo-icon"><i class="fas fa-microchip"></i></div>
+                <div class="logo-text">
+                    <h1>AI Career Agent</h1>
+                    <span>мамандық таңдау</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Басты</a>
+                <a href="professions.html" class="active">Мамандықтар</a>
+                <a href="test.html">Тест</a>
+                <a href="contact.html">Байланыс</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-graduation-cap"></i> Мамандықтар әлемі</h1>
+            <p>40+ заманауи мамандық. Әрқайсысы туралы толық ақпарат: грант балы, университеттер, пәндер, шетелде оқу және мансап.</p>
+        </div>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" placeholder="Мамандық атын енгізіңіз..." id="searchInput">
+                <span onclick="searchProfessions()"><i class="fas fa-search"></i></span>
+            </div>
+            <div class="category-filter" id="categoryFilter">
+                <button class="filter-btn active" onclick="filterByCategory('all')">Барлығы</button>
+                <button class="filter-btn" onclick="filterByCategory('it')"><i class="fas fa-code"></i> IT және бағдарламалау</button>
+                <button class="filter-btn" onclick="filterByCategory('engineering')"><i class="fas fa-gear"></i> Инженерия</button>
+                <button class="filter-btn" onclick="filterByCategory('medicine')"><i class="fas fa-heartbeat"></i> Медицина</button>
+                <button class="filter-btn" onclick="filterByCategory('finance')"><i class="fas fa-chart-line"></i> Қаржы және бизнес</button>
+                <button class="filter-btn" onclick="filterByCategory('creative')"><i class="fas fa-palette"></i> Креативті сала</button>
+                <button class="filter-btn" onclick="filterByCategory('science')"><i class="fas fa-flask"></i> Ғылым</button>
+                <button class="filter-btn" onclick="filterByCategory('education')"><i class="fas fa-chalkboard-user"></i> Білім беру</button>
+                <button class="filter-btn" onclick="filterByCategory('law')"><i class="fas fa-scale-balanced"></i> Құқық</button>
+                <button class="filter-btn" onclick="filterByCategory('service')"><i class="fas fa-handshake"></i> Қызмет көрсету</button>
+            </div>
+        </div>
+
+        <!-- IT және бағдарламалау -->
+        <div class="category-section" data-category="it">
+            <h2 class="category-title"><i class="fas fa-code"></i> IT және бағдарламалау</h2>
+            <div class="professions-grid">
+                <a href="profession-detail.html?prof=Data Scientist" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-chart-line"></i></div>
+                    <h2>Data Scientist</h2>
+                    <div class="profession-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">ML</span>
+                        <span class="tag">SQL</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 550 000 – 1 600 000 ₸</div>
+                    <div class="profession-desc">Үлкен деректерді талдап, модельдер құру. Болжамды аналитика.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=AI инженері" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-brain"></i></div>
+                    <h2>AI инженері</h2>
+                    <div class="profession-tags">
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">PyTorch</span>
+                        <span class="tag">NLP</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 650 000 – 1 900 000 ₸</div>
+                    <div class="profession-desc">Жасанды интеллект, нейрожелілер, компьютерлік көру.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Full Stack Developer" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-globe"></i></div>
+                    <h2>Full Stack Developer</h2>
+                    <div class="profession-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">MongoDB</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 450 000 – 1 300 000 ₸</div>
+                    <div class="profession-desc">Фронтенд + бэкенд, веб-қосымшаларды толық әзірлеу.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=DevOps инженері" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-sync-alt"></i></div>
+                    <h2>DevOps инженері</h2>
+                    <div class="profession-tags">
+                        <span class="tag">Docker</span>
+                        <span class="tag">K8s</span>
+                        <span class="tag">CI/CD</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 550 000 – 1 600 000 ₸</div>
+                    <div class="profession-desc">Инфрақұрылым, автоматтандыру, бұлтты сервистер.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Киберқауіпсіздік маманы" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-shield-haltered"></i></div>
+                    <h2>Киберқауіпсіздік маманы</h2>
+                    <div class="profession-tags">
+                        <span class="tag">Network</span>
+                        <span class="tag">Ethical Hacking</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 500 000 – 1 500 000 ₸</div>
+                    <div class="profession-desc">Ақпараттық жүйелерді қорғау, пентест.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Mobile Developer" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h2>Mobile Developer</h2>
+                    <div class="profession-tags">
+                        <span class="tag">Kotlin</span>
+                        <span class="tag">Swift</span>
+                        <span class="tag">Flutter</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 450 000 – 1 400 000 ₸</div>
+                    <div class="profession-desc">iOS және Android қосымшаларын жасау.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Инженерия -->
+        <div class="category-section" data-category="engineering">
+            <h2 class="category-title"><i class="fas fa-gear"></i> Инженерия</h2>
+            <div class="professions-grid">
+                <a href="profession-detail.html?prof=Робототехник" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-robot"></i></div>
+                    <h2>Робототехник</h2>
+                    <div class="profession-tags">
+                        <span class="tag">Arduino</span>
+                        <span class="tag">C++</span>
+                        <span class="tag">механика</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 380 000 – 950 000 ₸</div>
+                    <div class="profession-desc">Роботтар мен автоматтандырылған жүйелерді құрастыру.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Мұнай инженері" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-oil-well"></i></div>
+                    <h2>Мұнай инженері</h2>
+                    <div class="profession-tags">
+                        <span class="tag">геология</span>
+                        <span class="tag">бурғылау</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 450 000 – 1 300 000 ₸</div>
+                    <div class="profession-desc">Кен орындарын игеру, бұрғылау жобалау.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Эко-технолог" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-leaf"></i></div>
+                    <h2>Эко-технолог</h2>
+                    <div class="profession-tags">
+                        <span class="tag">ESG</span>
+                        <span class="tag">GreenTech</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 350 000 – 900 000 ₸</div>
+                    <div class="profession-desc">Қоршаған ортаны қорғау технологиялары.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Электр инженері" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-bolt"></i></div>
+                    <h2>Электр инженері</h2>
+                    <div class="profession-tags">
+                        <span class="tag">электротехника</span>
+                        <span class="tag">схема</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 320 000 – 850 000 ₸</div>
+                    <div class="profession-desc">Электр жүйелерін жобалау.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Құрылыс инженері" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-building"></i></div>
+                    <h2>Құрылыс инженері</h2>
+                    <div class="profession-tags">
+                        <span class="tag">AutoCAD</span>
+                        <span class="tag">смета</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 320 000 – 950 000 ₸</div>
+                    <div class="profession-desc">Ғимараттар жобасы, құрылысты басқару.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Медицина -->
+        <div class="category-section" data-category="medicine">
+            <h2 class="category-title"><i class="fas fa-heartbeat"></i> Медицина</h2>
+            <div class="professions-grid">
+                <a href="profession-detail.html?prof=Хирург" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-scalpel"></i></div>
+                    <h2>Хирург</h2>
+                    <div class="profession-tags">
+                        <span class="tag">операция</span>
+                        <span class="tag">анатомия</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 600 000 – 1 700 000 ₸</div>
+                    <div class="profession-desc">Күрделі операциялар жасау.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Педиатр" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-baby-carriage"></i></div>
+                    <h2>Педиатр</h2>
+                    <div class="profession-tags">
+                        <span class="tag">балалар</span>
+                        <span class="tag">вакцинация</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 320 000 – 750 000 ₸</div>
+                    <div class="profession-desc">Балалар денсаулығын қадағалау.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Стоматолог" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-tooth"></i></div>
+                    <h2>Стоматолог</h2>
+                    <div class="profession-tags">
+                        <span class="tag">тіс</span>
+                        <span class="tag">ортодонтия</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 450 000 – 1 300 000 ₸</div>
+                    <div class="profession-desc">Тіс емдеу, протездеу.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Медбике" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-user-nurse"></i></div>
+                    <h2>Медбике</h2>
+                    <div class="profession-tags">
+                        <span class="tag">күтім</span>
+                        <span class="tag">инъекция</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 220 000 – 500 000 ₸</div>
+                    <div class="profession-desc">Науқас күтімі, дәрігер көмекшісі.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Фармацевт" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-capsules"></i></div>
+                    <h2>Фармацевт</h2>
+                    <div class="profession-tags">
+                        <span class="tag">дәрілер</span>
+                        <span class="tag">рецепт</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 260 000 – 650 000 ₸</div>
+                    <div class="profession-desc">Дәріханада кеңес беру.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Қаржы және бизнес -->
+        <div class="category-section" data-category="finance">
+            <h2 class="category-title"><i class="fas fa-chart-line"></i> Қаржы және бизнес</h2>
+            <div class="professions-grid">
+                <a href="profession-detail.html?prof=FinTech аналитигі" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-coins"></i></div>
+                    <h2>FinTech аналитигі</h2>
+                    <div class="profession-tags">
+                        <span class="tag">блокчейн</span>
+                        <span class="tag">крипто</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 550 000 – 1 400 000 ₸</div>
+                    <div class="profession-desc">Қаржы технологиялары.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Бухгалтер" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-calculator"></i></div>
+                    <h2>Бухгалтер</h2>
+                    <div class="profession-tags">
+                        <span class="tag">1С</span>
+                        <span class="tag">салық</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 270 000 – 750 000 ₸</div>
+                    <div class="profession-desc">Қаржы есебі, салық есептеу.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Маркетолог" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h2>Маркетолог</h2>
+                    <div class="profession-tags">
+                        <span class="tag">SMM</span>
+                        <span class="tag">SEO</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 320 000 – 950 000 ₸</div>
+                    <div class="profession-desc">Тауарларды жылжыту.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Бизнес-менеджер" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-briefcase"></i></div>
+                    <h2>Бизнес-менеджер</h2>
+                    <div class="profession-tags">
+                        <span class="tag">стратегия</span>
+                        <span class="tag">басқару</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 450 000 – 1 300 000 ₸</div>
+                    <div class="profession-desc">Компания жұмысын үйлестіру.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Экономист" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-chart-simple"></i></div>
+                    <h2>Экономист</h2>
+                    <div class="profession-tags">
+                        <span class="tag">талдау</span>
+                        <span class="tag">болжам</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 300 000 – 850 000 ₸</div>
+                    <div class="profession-desc">Макроэкономикалық талдау.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Креативті сала -->
+        <div class="category-section" data-category="creative">
+            <h2 class="category-title"><i class="fas fa-palette"></i> Креативті сала</h2>
+            <div class="professions-grid">
+                <a href="profession-detail.html?prof=UX/UI дизайнер" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-pen-ruler"></i></div>
+                    <h2>UX/UI дизайнер</h2>
+                    <div class="profession-tags">
+                        <span class="tag">Figma</span>
+                        <span class="tag">прототип</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 380 000 – 950 000 ₸</div>
+                    <div class="profession-desc">Ыңғайлы интерфейс дизайны.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Архитектор" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-landmark"></i></div>
+                    <h2>Архитектор</h2>
+                    <div class="profession-tags">
+                        <span class="tag">AutoCAD</span>
+                        <span class="tag">3ds Max</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 450 000 – 1 300 000 ₸</div>
+                    <div class="profession-desc">Ғимараттар жобасы.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Фотограф" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-camera"></i></div>
+                    <h2>Фотограф</h2>
+                    <div class="profession-tags">
+                        <span class="tag">Photoshop</span>
+                        <span class="tag">Lightroom</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 220 000 – 750 000 ₸</div>
+                    <div class="profession-desc">Кәсіби фотосурет.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Видеограф" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-video"></i></div>
+                    <h2>Видеограф</h2>
+                    <div class="profession-tags">
+                        <span class="tag">Premiere Pro</span>
+                        <span class="tag">монтаж</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 320 000 – 850 000 ₸</div>
+                    <div class="profession-desc">Бейне түсіру және монтаж.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Ғылым -->
+        <div class="category-section" data-category="science">
+            <h2 class="category-title"><i class="fas fa-flask"></i> Ғылым</h2>
+            <div class="professions-grid">
+                <a href="profession-detail.html?prof=Микробиолог" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-microscope"></i></div>
+                    <h2>Микробиолог</h2>
+                    <div class="profession-tags">
+                        <span class="tag">зерттеу</span>
+                        <span class="tag">биотех</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 260 000 – 650 000 ₸</div>
+                    <div class="profession-desc">Микроорганизмдер, вакциналар.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Химик-зерттеуші" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-vial"></i></div>
+                    <h2>Химик-зерттеуші</h2>
+                    <div class="profession-tags">
+                        <span class="tag">анализ</span>
+                        <span class="tag">реактив</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 270 000 – 700 000 ₸</div>
+                    <div class="profession-desc">Жаңа материалдар.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Физик" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-atom"></i></div>
+                    <h2>Физик</h2>
+                    <div class="profession-tags">
+                        <span class="tag">квант</span>
+                        <span class="tag">термодин</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 320 000 – 850 000 ₸</div>
+                    <div class="profession-desc">Табиғат заңдары, технология.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Білім беру -->
+        <div class="category-section" data-category="education">
+            <h2 class="category-title"><i class="fas fa-chalkboard-user"></i> Білім беру</h2>
+            <div class="professions-grid">
+                <a href="profession-detail.html?prof=Мектеп мұғалімі" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-chalkboard"></i></div>
+                    <h2>Мектеп мұғалімі</h2>
+                    <div class="profession-tags">
+                        <span class="tag">педагогика</span>
+                        <span class="tag">пән</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 210 000 – 550 000 ₸</div>
+                    <div class="profession-desc">Білім беру және тәрбие.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Университет оқытушысы" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h2>Университет оқытушысы</h2>
+                    <div class="profession-tags">
+                        <span class="tag">лекция</span>
+                        <span class="tag">ғылым</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 350 000 – 900 000 ₸</div>
+                    <div class="profession-desc">Дәріс, ғылыми жоба.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Спорт тренері" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-person-running"></i></div>
+                    <h2>Спорт тренері</h2>
+                    <div class="profession-tags">
+                        <span class="tag">жаттығу</span>
+                        <span class="tag">мотивация</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 200 000 – 650 000 ₸</div>
+                    <div class="profession-desc">Спортшыларды дайындау.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Құқық -->
+        <div class="category-section" data-category="law">
+            <h2 class="category-title"><i class="fas fa-scale-balanced"></i> Құқық</h2>
+            <div class="professions-grid">
+                <a href="profession-detail.html?prof=Заңгер" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-gavel"></i></div>
+                    <h2>Заңгер</h2>
+                    <div class="profession-tags">
+                        <span class="tag">кеңес</span>
+                        <span class="tag">құжат</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 330 000 – 1 100 000 ₸</div>
+                    <div class="profession-desc">Құқықтық көмек.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Адвокат" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-user-advocate"></i></div>
+                    <h2>Адвокат</h2>
+                    <div class="profession-tags">
+                        <span class="tag">сот</span>
+                        <span class="tag">қорғау</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 450 000 – 1 600 000 ₸</div>
+                    <div class="profession-desc">Мүддені сотта қорғау.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=Нотариус" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-file-signature"></i></div>
+                    <h2>Нотариус</h2>
+                    <div class="profession-tags">
+                        <span class="tag">куәландыру</span>
+                        <span class="tag">мәміле</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 420 000 – 1 300 000 ₸</div>
+                    <div class="profession-desc">Құжаттарды куәландыру.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Қызмет көрсету -->
+        <div class="category-section" data-category="service">
+            <h2 class="category-title"><i class="fas fa-handshake"></i> Қызмет көрсету</h2>
+            <div class="professions-grid">
+                <a href="profession-detail.html?prof=Логист" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-truck"></i></div>
+                    <h2>Логист</h2>
+                    <div class="profession-tags">
+                        <span class="tag">тасымал</span>
+                        <span class="tag">қойма</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 300 000 – 750 000 ₸</div>
+                    <div class="profession-desc">Тасымалдауды ұйымдастыру.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=HR менеджер" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-users"></i></div>
+                    <h2>HR менеджер</h2>
+                    <div class="profession-tags">
+                        <span class="tag">кадр</span>
+                        <span class="tag">іздеу</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 320 000 – 850 000 ₸</div>
+                    <div class="profession-desc">Қызметкерлерді іріктеу.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="profession-detail.html?prof=PR-менеджер" class="profession-card">
+                    <div class="profession-icon"><i class="fas fa-megaphone"></i></div>
+                    <h2>PR-менеджер</h2>
+                    <div class="profession-tags">
+                        <span class="tag">имидж</span>
+                        <span class="tag">медиа</span>
+                    </div>
+                    <div class="salary-range"><i class="fas fa-tenge-sign"></i> 380 000 – 950 000 ₸</div>
+                    <div class="profession-desc">Компания имиджі, БАҚ.</div>
+                    <span class="detail-link">толығырақ <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>© 2025 AI Career Agent · жаңартылып отырады</div>
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-lock"></i> Құпиялық</a>
+                <a href="#"><i class="fas fa-question-circle"></i> Көмек</a>
+                <a href="#"><i class="fas fa-microchip"></i> AI Career</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="ai-assistant.js"></script>
+    <script>
+        let currentLang = localStorage.getItem('aiCareerLang') || 'kk';
+        if (window.currentLang !== currentLang) window.currentLang = currentLang;
+
+        function updateLangButton() {
+            const btn = document.getElementById('globalLangBtn');
+            if (btn) btn.textContent = currentLang === 'kk' ? 'RU' : 'ҚЗ';
+        }
+
+        function toggleLang() {
+            currentLang = currentLang === 'kk' ? 'ru' : 'kk';
+            localStorage.setItem('aiCareerLang', currentLang);
+            window.currentLang = currentLang;
+            updateLangButton();
+            window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: currentLang } }));
+            location.reload();
+        }
+
+        updateLangButton();
+        if (document.getElementById('globalLangBtn')) {
+            document.getElementById('globalLangBtn').onclick = toggleLang;
+        }
+        window.toggleLang = toggleLang;
+    </script>
+    <script>
+        function filterByCategory(category) {
+            const sections = document.querySelectorAll('.category-section');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (category === 'all' && btn.textContent.includes('Барлығы')) {
+                    btn.classList.add('active');
+                } else if (category === 'it' && btn.textContent.includes('IT')) {
+                    btn.classList.add('active');
+                } else if (category === 'engineering' && btn.textContent.includes('Инженерия')) {
+                    btn.classList.add('active');
+                } else if (category === 'medicine' && btn.textContent.includes('Медицина')) {
+                    btn.classList.add('active');
+                } else if (category === 'finance' && btn.textContent.includes('Қаржы')) {
+                    btn.classList.add('active');
+                } else if (category === 'creative' && btn.textContent.includes('Креативті')) {
+                    btn.classList.add('active');
+                } else if (category === 'science' && btn.textContent.includes('Ғылым')) {
+                    btn.classList.add('active');
+                } else if (category === 'education' && btn.textContent.includes('Білім')) {
+                    btn.classList.add('active');
+                } else if (category === 'law' && btn.textContent.includes('Құқық')) {
+                    btn.classList.add('active');
+                } else if (category === 'service' && btn.textContent.includes('Қызмет')) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            sections.forEach(section => {
+                if (category === 'all') {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = section.dataset.category === category ? 'block' : 'none';
+                }
+            });
+        }
+
+        function searchProfessions() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.profession-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h2').textContent.toLowerCase();
+                const desc = card.querySelector('.profession-desc').textContent.toLowerCase();
+                const tags = card.querySelector('.profession-tags').textContent.toLowerCase();
+                
+                const matches = title.includes(searchText) || desc.includes(searchText) || tags.includes(searchText);
+                card.style.display = matches ? 'block' : 'none';
+            });
+            
+            const sections = document.querySelectorAll('.category-section');
+            sections.forEach(section => {
+                const visibleCards = Array.from(section.querySelectorAll('.profession-card')).filter(card => card.style.display !== 'none');
+                section.style.display = visibleCards.length === 0 ? 'none' : 'block';
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') searchProfessions();
+        });
+
+        window.filterByCategory = filterByCategory;
+        window.searchProfessions = searchProfessions;
+    </script>
+    <div style="height: 4px; background: #a9203e; width: 100%;"></div>
+</body>
+</html>
